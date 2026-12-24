@@ -39,6 +39,6 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   signatures; negative, property, and fuzz test suites.
 - Scribble documentation with executable examples.
 
-[Unreleased]: https://github.com/turlamai/ed25519/compare/v0.1.1...HEAD
-[0.1.1]: https://github.com/turlamai/ed25519/compare/v0.1...v0.1.1
-[0.1]: https://github.com/turlamai/ed25519/releases/tag/v0.1
+[Unreleased]: https://github.com/turlamai-labs/ed25519/compare/v0.1.1...HEAD
+[0.1.1]: https://github.com/turlamai-labs/ed25519/compare/v0.1...v0.1.1
+[0.1]: https://github.com/turlamai-labs/ed25519/releases/tag/v0.1
