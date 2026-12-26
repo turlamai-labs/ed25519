@@ -17,35 +17,29 @@ concurrency:
 
 jobs:
   test:
-    name: Racket ${{ matrix.racket }} on ${{ matrix.os }}
+    name: Racket ${{ matrix.racket }} on ${{ runner.os }}
     timeout-minutes: 20
     strategy:
       fail-fast: false
       matrix:
-        os: [ubuntu-latest, windows-latest]
+        os: [[self-hosted, linux, x64], [self-hosted, windows, x64]]
         racket: ["9.0", "9.3"]
     runs-on: ${{ matrix.os }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
-      - uses: Bogdanp/setup-racket@2466913449df77df2bad149d1f2fc4e1ea4795dd # v1.15
-        with:
-          architecture: x64
-          distribution: full
-          variant: CS
-          version: ${{ matrix.racket }}
       - name: Install package
         run: raco pkg install --auto --no-docs --name ed25519 --link
       - name: Test
         run: raco test -p ed25519
       - name: Benchmark CLI smoke check
-        if: matrix.os == 'ubuntu-latest' && matrix.racket == '9.3'
+        if: runner.os == 'Linux' && matrix.racket == '9.3'
         run: racket -l ed25519-test/benchmark -- --samples 2 --warmup 0
       - name: Record benchmark baseline
-        if: matrix.os == 'ubuntu-latest' && matrix.racket == '9.3'
+        if: runner.os == 'Linux' && matrix.racket == '9.3'
         run: racket -l ed25519-test/benchmark -- --samples 100 --warmup 10
       - name: Build documentation
         # Documentation is platform independent; retain Racket 9.0 + 9.3 checks.
-        if: matrix.os == 'ubuntu-latest'
+        if: runner.os == 'Linux'
         run: raco setup --doc-index --check-pkg-deps --pkgs ed25519
 
 
@@ -79,14 +73,14 @@ jobs:
       - name: Test
         run: raco test -p ed25519
       - name: Benchmark CLI smoke check
-        if: matrix.os == 'ubuntu-latest' && matrix.racket == '9.3'
+        if: runner.os == 'Linux' && matrix.racket == '9.3'
         run: racket -l ed25519-test/benchmark -- --samples 2 --warmup 0
       - name: Record benchmark baseline
-        if: matrix.os == 'ubuntu-latest' && matrix.racket == '9.3'
+        if: runner.os == 'Linux' && matrix.racket == '9.3'
         run: racket -l ed25519-test/benchmark -- --samples 100 --warmup 10
       - name: Build documentation
         # Documentation is platform independent; retain Racket 9.0 + 9.3 checks.
-        if: matrix.os == 'ubuntu-latest'
+        if: runner.os == 'Linux'
         run: raco setup --doc-index --check-pkg-deps --pkgs ed25519
 
   cross-check:
@@ -95,15 +89,9 @@ jobs:
     # Ubuntu is needed; other platforms skip in the regular test job.
     name: OpenSSL 3 cross-check (ubuntu)
     timeout-minutes: 20
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, linux, x64]
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
-      - uses: Bogdanp/setup-racket@2466913449df77df2bad149d1f2fc4e1ea4795dd # v1.15
-        with:
-          architecture: x64
-          distribution: full
-          variant: CS
-          version: "9.3"
       - name: Ensure OpenSSL 3
         run: |
           openssl version
@@ -125,7 +113,7 @@ jobs:
     name: Publish v0.1.1 after full main CI
     needs: [test, cross-check]
     if: github.event_name == 'push' && github.ref == 'refs/heads/main'
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, linux, x64]
     timeout-minutes: 5
     permissions:
       contents: write
