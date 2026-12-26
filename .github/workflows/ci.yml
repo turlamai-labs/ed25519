@@ -17,7 +17,7 @@ concurrency:
 
 jobs:
   test:
-    name: Racket ${{ matrix.racket }} on ${{ runner.os }}
+    name: Racket ${{ matrix.racket }}
     timeout-minutes: 20
     strategy:
       fail-fast: false
@@ -27,6 +27,9 @@ jobs:
     runs-on: ${{ matrix.os }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+      - name: Use the Racket preinstalled on the shared runner
+        shell: bash
+        run: echo "$HOME/tools/racket-${{ matrix.racket }}/bin" >> "$GITHUB_PATH"
       - name: Install package
         run: raco pkg install --auto --no-docs --name ed25519 --link
       - name: Test
@@ -92,6 +95,9 @@ jobs:
     runs-on: [self-hosted, linux, x64]
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+      - name: Use the Racket preinstalled on the shared runner
+        shell: bash
+        run: echo "$HOME/tools/racket-9.3/bin" >> "$GITHUB_PATH"
       - name: Ensure OpenSSL 3
         run: |
           openssl version
