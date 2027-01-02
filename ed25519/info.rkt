@@ -1,8 +1,5 @@
 #lang info
 
-;; Collection-level info: `raco setup` discovers documentation only from
-;; the `scribblings` field of a collection's own info.rkt; for
-;; `collection 'multi` packages a package-root declaration is never
-;; consulted when rendering.
+;; Collection-level info: the manual lives in the separate `ed25519-doc` collection,
+;; whose own info.rkt registers it with `raco setup`.
 (define collection "ed25519")
-(define scribblings '(("scribblings/ed25519.scrbl" () (library))))

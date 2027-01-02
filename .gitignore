@@ -1,4 +1,4 @@
 compiled/
 **/compiled/
 .DS_Store
-ed25519/doc/
+ed25519-doc/doc/
